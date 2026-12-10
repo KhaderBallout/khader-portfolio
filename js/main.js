@@ -303,8 +303,8 @@ function initScrollAnimations() {
         }
       });
     }, {
-      threshold: 0.15,
-      rootMargin: '0px 0px -50px 0px'
+      threshold: 0,
+      rootMargin: '0px 0px -40px 0px'
     });
 
     elements.forEach(el => observer.observe(el));
@@ -372,6 +372,7 @@ function initQuickCV() {
           <div class="contact">
             <div>+970 568 198 635</div>
             <div>khader.ballout16@gmail.com</div>
+            <div>linkedin.com/in/khader-ballout-8944891b2</div>
             <div>Bethlehem, Palestine</div>
           </div>
         </div>

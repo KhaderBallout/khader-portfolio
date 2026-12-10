@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   initNavbar();
   initTypingAnimation();
   initTerminalTabs();
@@ -14,6 +15,41 @@ document.addEventListener('DOMContentLoaded', () => {
   initQuickCV();
   initBackToTop();
 });
+
+/* ==========================================================================
+   0. DARK / LIGHT THEME
+   ========================================================================== */
+function initThemeToggle() {
+  const root = document.documentElement;
+  const btn = document.getElementById('theme-toggle');
+  const media = window.matchMedia('(prefers-color-scheme: light)');
+
+  const apply = (theme) => {
+    root.setAttribute('data-theme', theme);
+    if (btn) {
+      btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+    }
+  };
+
+  apply(root.getAttribute('data-theme') || (media.matches ? 'light' : 'dark'));
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.classList.add('theme-transition');
+      apply(next);
+      try { localStorage.setItem('theme', next); } catch (e) { /* storage unavailable */ }
+      setTimeout(() => root.classList.remove('theme-transition'), 350);
+    });
+  }
+
+  // Follow the OS setting until the visitor picks a theme manually
+  media.addEventListener('change', (e) => {
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (err) { /* ignore */ }
+    if (!saved) apply(e.matches ? 'light' : 'dark');
+  });
+}
 
 /* ==========================================================================
    1. NAVBAR & MOBILE DRAWER

@@ -54,6 +54,18 @@
   --shadow-cyan-glow: 0 0 30px rgba(56, 189, 248, 0.2);
   --shadow-card-glow: 0 10px 30px -10px rgba(14, 165, 233, 0.3);
 
+  /* Theme-aware surfaces (dark defaults) */
+  --fill-soft: rgba(255, 255, 255, 0.05);
+  --fill-strong: rgba(255, 255, 255, 0.1);
+  --fill-border: rgba(255, 255, 255, 0.1);
+  --card-soft: rgba(14, 25, 52, 0.55);
+  --card-solid: rgba(14, 25, 52, 0.95);
+  --input-bg: rgba(6, 12, 26, 0.75);
+  --input-bg-focus: rgba(8, 16, 36, 0.9);
+  --bg-nav-solid: rgba(7, 13, 30, 0.98);
+  --grad-cert: linear-gradient(145deg, rgba(14, 25, 52, 0.9) 0%, rgba(6, 11, 24, 0.85) 100%);
+  --accent-indigo-text: #a5b4fc;
+
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -71,6 +83,117 @@
   --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-smooth: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Light Theme --- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-darkest: #e2e8f0;
+  --bg-primary: #f8fafc;
+  --bg-secondary: #eef2f7;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-hover: rgba(255, 255, 255, 1);
+  --bg-glass: rgba(255, 255, 255, 0.75);
+  --bg-glass-nav: rgba(248, 250, 252, 0.9);
+  --bg-nav-solid: rgba(248, 250, 252, 0.98);
+
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-light: rgba(15, 23, 42, 0.18);
+  --border-active: rgba(2, 132, 199, 0.6);
+  --border-glow: 0 0 20px rgba(2, 132, 199, 0.15);
+
+  --accent-cyan: #0369a1;
+  --accent-sky: #0284c7;
+  --accent-emerald: #047857;
+  --accent-amber: #b45309;
+  --accent-indigo-text: #4338ca;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --text-accent: #0369a1;
+
+  --grad-dark-card: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(241, 245, 249, 0.9) 100%);
+  --grad-glow: radial-gradient(circle at 50% 0%, rgba(2, 132, 199, 0.1), transparent 70%);
+  --grad-cert: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(241, 245, 249, 0.9) 100%);
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+  --shadow-cyan-glow: 0 0 30px rgba(2, 132, 199, 0.12);
+  --shadow-card-glow: 0 10px 30px -10px rgba(2, 132, 199, 0.2);
+
+  --fill-soft: rgba(15, 23, 42, 0.05);
+  --fill-strong: rgba(15, 23, 42, 0.09);
+  --fill-border: rgba(15, 23, 42, 0.14);
+  --card-soft: rgba(255, 255, 255, 0.7);
+  --card-solid: rgba(255, 255, 255, 0.97);
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --input-bg-focus: #ffffff;
+}
+
+/* The terminal and its floating badge stay dark in both themes */
+[data-theme="light"] .terminal-card,
+[data-theme="light"] .floating-k8s-badge {
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --accent-cyan: #38bdf8;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --border-subtle: rgba(56, 189, 248, 0.12);
+  --border-light: rgba(56, 189, 248, 0.25);
+  --fill-soft: rgba(255, 255, 255, 0.05);
+  --fill-strong: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="light"] .hero-badge[style] {
+  color: #4338ca !important;
+}
+
+[data-theme="light"] .back-to-top:hover {
+  color: #fff;
+}
+
+[data-theme="light"] .bg-grid-overlay,
+[data-theme="light"] .ambient-orb {
+  opacity: 0.45;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background: var(--fill-soft);
+  border: 1px solid var(--fill-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-active);
+  color: var(--accent-cyan);
+}
+
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+/* Smooth colour change when switching */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease !important;
 }
 
 /* --- Reset & Base Styles --- */
@@ -357,13 +480,13 @@ section {
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--fill-soft);
   color: var(--text-secondary);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--fill-border);
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--fill-strong);
   color: var(--text-primary);
   transform: translateY(-2px);
 }
@@ -631,7 +754,7 @@ section {
   gap: 1rem;
   margin-top: 1rem;
   padding: 1.25rem;
-  background: rgba(10, 20, 42, 0.7);
+  background: var(--bg-glass);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   backdrop-filter: blur(12px);
@@ -1001,7 +1124,7 @@ section {
 }
 
 .pillar-card {
-  background: rgba(14, 25, 52, 0.5);
+  background: var(--card-soft);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1.25rem;
@@ -1010,7 +1133,7 @@ section {
 
 .pillar-card:hover {
   border-color: var(--border-light);
-  background: rgba(18, 32, 66, 0.7);
+  background: var(--bg-card-hover);
   transform: translateY(-3px);
 }
 
@@ -1290,7 +1413,7 @@ section {
 }
 
 .filter-btn {
-  background: rgba(14, 25, 52, 0.6);
+  background: var(--card-soft);
   border: 1px solid var(--border-subtle);
   color: var(--text-muted);
   padding: 0.55rem 1.25rem;
@@ -1304,7 +1427,7 @@ section {
 .filter-btn:hover {
   color: var(--text-primary);
   border-color: var(--border-light);
-  background: rgba(20, 36, 74, 0.8);
+  background: var(--fill-strong);
 }
 
 .filter-btn.active {
@@ -1382,7 +1505,7 @@ section {
 .skill-level-bar {
   width: 100%;
   height: 5px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--fill-strong);
   border-radius: 3px;
   overflow: hidden;
   position: relative;
@@ -1405,7 +1528,7 @@ section {
 }
 
 .cert-card {
-  background: linear-gradient(145deg, rgba(14, 25, 52, 0.9) 0%, rgba(6, 11, 24, 0.85) 100%);
+  background: var(--grad-cert);
   border: 1px solid rgba(56, 189, 248, 0.25);
   border-radius: var(--radius-xl);
   padding: 2.5rem 2rem;
@@ -1551,7 +1674,7 @@ section {
   font-family: var(--font-mono);
   font-size: 0.82rem;
   color: var(--text-dim);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--fill-soft);
   padding: 0.25rem 0.65rem;
   border-radius: var(--radius-sm);
 }
@@ -1624,7 +1747,7 @@ section {
   background: rgba(99, 102, 241, 0.12);
   border: 1px solid rgba(99, 102, 241, 0.3);
   border-radius: var(--radius-sm);
-  color: #a5b4fc;
+  color: var(--accent-indigo-text);
   font-size: 0.8rem;
   font-family: var(--font-mono);
   margin-bottom: 1.25rem;
@@ -1739,8 +1862,8 @@ section {
 }
 
 .copy-btn {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--fill-soft);
+  border: 1px solid var(--fill-border);
   color: var(--text-muted);
   width: 36px;
   height: 36px;
@@ -1784,7 +1907,7 @@ section {
 .form-control {
   width: 100%;
   padding: 0.9rem 1.1rem;
-  background: rgba(6, 12, 26, 0.75);
+  background: var(--input-bg);
   border: 1px solid rgba(56, 189, 248, 0.2);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
@@ -1797,7 +1920,7 @@ section {
 .form-control:focus {
   border-color: var(--accent-cyan);
   box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15), 0 0 15px rgba(56, 189, 248, 0.2);
-  background: rgba(8, 16, 36, 0.9);
+  background: var(--input-bg-focus);
 }
 
 textarea.form-control {
@@ -1810,7 +1933,7 @@ textarea.form-control {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  background: rgba(14, 25, 52, 0.95);
+  background: var(--card-solid);
   border: 1px solid var(--accent-cyan);
   border-radius: var(--radius-md);
   padding: 1rem 1.5rem;
@@ -1844,7 +1967,7 @@ textarea.form-control {
    FOOTER
    ========================================================================== */
 .footer {
-  background: #03060f;
+  background: var(--bg-darkest);
   border-top: 1px solid var(--border-subtle);
   padding: 4rem 0 2rem 0;
 }
@@ -1898,7 +2021,7 @@ textarea.form-control {
   flex-wrap: wrap;
   gap: 1rem;
   padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--fill-soft);
   font-size: 0.85rem;
   color: var(--text-dim);
 }
@@ -1910,7 +2033,7 @@ textarea.form-control {
   left: 2rem;
   width: 44px;
   height: 44px;
-  background: rgba(14, 25, 52, 0.85);
+  background: var(--card-solid);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-sm);
   color: var(--accent-cyan);
@@ -1969,13 +2092,13 @@ textarea.form-control {
   }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1080px) {
   .nav-menu {
     position: fixed;
     top: var(--nav-height);
     left: 0;
     width: 100%;
-    background: rgba(7, 13, 30, 0.98);
+    background: var(--bg-nav-solid);
     backdrop-filter: blur(20px);
     flex-direction: column;
     padding: 2rem 1.5rem;

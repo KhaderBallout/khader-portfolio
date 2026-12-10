@@ -65,6 +65,8 @@
   --bg-nav-solid: rgba(7, 13, 30, 0.98);
   --grad-cert: linear-gradient(145deg, rgba(14, 25, 52, 0.9) 0%, rgba(6, 11, 24, 0.85) 100%);
   --accent-indigo-text: #a5b4fc;
+  --tag-text: #e0f2fe;
+  --link-hover: #7dd3fc;
 
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -108,6 +110,8 @@
   --accent-emerald: #047857;
   --accent-amber: #b45309;
   --accent-indigo-text: #4338ca;
+  --tag-text: #0c4a6e;
+  --link-hover: #0284c7;
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
@@ -144,6 +148,8 @@
   --accent-cyan: #38bdf8;
   --accent-emerald: #10b981;
   --accent-amber: #f59e0b;
+  --tag-text: #e0f2fe;
+  --link-hover: #7dd3fc;
   --border-subtle: rgba(56, 189, 248, 0.12);
   --border-light: rgba(56, 189, 248, 0.25);
   --fill-soft: rgba(255, 255, 255, 0.05);
@@ -321,7 +327,7 @@ a {
 }
 
 a:hover {
-  color: #7dd3fc;
+  color: var(--link-hover);
 }
 
 .font-mono {
@@ -1390,7 +1396,7 @@ section {
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: #e0f2fe;
+  color: var(--tag-text);
   transition: all var(--transition-fast);
 }
 

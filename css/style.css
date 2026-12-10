@@ -68,6 +68,21 @@
   --tag-text: #e0f2fe;
   --link-hover: #7dd3fc;
 
+  /* Terminal widget */
+  --term-bg: #060b18;
+  --term-header-bg: rgba(14, 25, 52, 0.95);
+  --term-card-bg: rgba(6, 12, 26, 0.65);
+  --term-text: #e2e8f0;
+  --term-strong: #f8fafc;
+  --term-muted: #94a3b8;
+  --term-dim: #64748b;
+  --term-host: #60a5fa;
+  --term-indigo: #a5b4fc;
+  --term-amber: #fbbf24;
+  --term-sep: rgba(255, 255, 255, 0.06);
+  --term-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(56, 189, 248, 0.15);
+  --term-shadow-hover: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(56, 189, 248, 0.25);
+
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -136,24 +151,20 @@
   --card-solid: rgba(255, 255, 255, 0.97);
   --input-bg: rgba(255, 255, 255, 0.9);
   --input-bg-focus: #ffffff;
-}
 
-/* The terminal and its floating badge stay dark in both themes */
-[data-theme="light"] .terminal-card,
-[data-theme="light"] .floating-k8s-badge {
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
-  --accent-cyan: #38bdf8;
-  --accent-emerald: #10b981;
-  --accent-amber: #f59e0b;
-  --tag-text: #e0f2fe;
-  --link-hover: #7dd3fc;
-  --border-subtle: rgba(56, 189, 248, 0.12);
-  --border-light: rgba(56, 189, 248, 0.25);
-  --fill-soft: rgba(255, 255, 255, 0.05);
-  --fill-strong: rgba(255, 255, 255, 0.1);
+  --term-bg: #f6f9fc;
+  --term-header-bg: #e7eef6;
+  --term-card-bg: rgba(255, 255, 255, 0.85);
+  --term-text: #1e293b;
+  --term-strong: #0f172a;
+  --term-muted: #475569;
+  --term-dim: #5b6b80;
+  --term-host: #1d4ed8;
+  --term-indigo: #4338ca;
+  --term-amber: #b45309;
+  --term-sep: rgba(15, 23, 42, 0.1);
+  --term-shadow: 0 20px 50px rgba(15, 23, 42, 0.16), 0 0 30px rgba(2, 132, 199, 0.1);
+  --term-shadow-hover: 0 25px 60px rgba(15, 23, 42, 0.22), 0 0 40px rgba(2, 132, 199, 0.16);
 }
 
 [data-theme="light"] .hero-badge[style] {
@@ -796,10 +807,10 @@ section {
 }
 
 .terminal-card {
-  background: #060b18;
+  background: var(--term-bg);
   border: 1px solid rgba(56, 189, 248, 0.25);
   border-radius: var(--radius-lg);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(56, 189, 248, 0.15);
+  box-shadow: var(--term-shadow);
   overflow: hidden;
   font-family: var(--font-mono);
   transition: transform var(--transition-base);
@@ -808,7 +819,7 @@ section {
 .terminal-card:hover {
   transform: translateY(-4px);
   border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(56, 189, 248, 0.25);
+  box-shadow: var(--term-shadow-hover);
 }
 
 /* Perfect Grid Alignment for Terminal Header */
@@ -817,7 +828,7 @@ section {
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   padding: 0.85rem 1.25rem;
-  background: rgba(14, 25, 52, 0.95);
+  background: var(--term-header-bg);
   border-bottom: 1px solid rgba(56, 189, 248, 0.15);
   gap: 0.75rem;
 }
@@ -842,7 +853,7 @@ section {
 /* Dead-center, crisp terminal title */
 .terminal-title {
   font-size: 0.82rem;
-  color: #94a3b8;
+  color: var(--term-muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -869,12 +880,12 @@ section {
 }
 
 .terminal-title .t-host-cluster {
-  color: #60a5fa;
+  color: var(--term-host);
   font-weight: 600;
 }
 
 .terminal-title .t-host-path {
-  color: #f8fafc;
+  color: var(--term-strong);
 }
 
 .terminal-tabs {
@@ -886,9 +897,9 @@ section {
 
 .t-tab {
   white-space: nowrap;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--fill-soft);
   border: 1px solid transparent;
-  color: var(--text-dim);
+  color: var(--term-muted);
   font-size: 0.74rem;
   padding: 0.25rem 0.65rem;
   border-radius: 4px;
@@ -899,7 +910,7 @@ section {
 
 .t-tab:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--fill-strong);
 }
 
 .t-tab.active {
@@ -910,11 +921,10 @@ section {
 }
 
 .terminal-body {
-  color-scheme: dark; /* dark scrollbar, even in light theme */
   padding: 1.4rem 1.4rem 4.5rem; /* room so the floating badge never covers the last lines */
   font-size: 0.85rem;
   line-height: 1.7;
-  color: #e2e8f0;
+  color: var(--term-text);
   max-height: 440px;
   overflow-y: auto;
 }
@@ -940,12 +950,12 @@ section {
 }
 
 .t-prompt-host {
-  color: #60a5fa;
+  color: var(--term-host);
   font-weight: 600;
 }
 
 .t-prompt-path {
-  color: #f8fafc;
+  color: var(--term-strong);
 }
 
 .t-prompt-dollar {
@@ -955,12 +965,12 @@ section {
 }
 
 .t-cmd {
-  color: #f1f5f9;
+  color: var(--term-strong);
   font-weight: 600;
 }
 
 .t-output {
-  color: #94a3b8;
+  color: var(--term-muted);
   margin: 0.35rem 0 1.25rem 0;
   padding-left: 0.5rem;
   border-left: 2px solid rgba(56, 189, 248, 0.25);
@@ -968,7 +978,7 @@ section {
 
 /* Terminal Bio Card Output */
 .t-output-card {
-  background: rgba(6, 12, 26, 0.65);
+  background: var(--term-card-bg);
   border: 1px solid rgba(56, 189, 248, 0.18);
   border-radius: var(--radius-sm);
   padding: 1rem 1.15rem;
@@ -979,7 +989,7 @@ section {
 .t-bio-name {
   font-size: 1.1rem;
   font-weight: 800;
-  color: #fff;
+  color: var(--term-strong);
   letter-spacing: -0.01em;
 }
 
@@ -1022,13 +1032,13 @@ section {
 .t-badge-cloud {
   background: rgba(99, 102, 241, 0.15);
   border: 1px solid rgba(99, 102, 241, 0.3);
-  color: #a5b4fc;
+  color: var(--term-indigo);
 }
 
 .t-badge-ai {
   background: rgba(245, 158, 11, 0.15);
   border: 1px solid rgba(245, 158, 11, 0.3);
-  color: #fbbf24;
+  color: var(--term-amber);
 }
 
 .t-bio-summary {
@@ -1044,7 +1054,7 @@ section {
   gap: 1.25rem;
   font-size: 0.78rem;
   color: var(--text-muted);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--term-sep);
   padding-top: 0.5rem;
 }
 
@@ -1070,9 +1080,9 @@ section {
 }
 
 .t-head {
-  color: #64748b;
+  color: var(--term-dim);
   font-weight: 600;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--term-sep);
   padding-bottom: 0.25rem;
   margin-bottom: 0.35rem;
 }
@@ -1094,7 +1104,7 @@ section {
   position: absolute;
   bottom: -20px;
   right: -15px;
-  background: rgba(14, 25, 52, 0.95);
+  background: var(--term-header-bg);
   border: 1px solid var(--accent-cyan);
   border-radius: var(--radius-md);
   padding: 0.75rem 1.25rem;

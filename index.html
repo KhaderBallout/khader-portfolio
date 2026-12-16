@@ -12,9 +12,45 @@
   <meta property="og:title" content="Khader Ballout | DevOps & Cloud Engineer">
   <meta property="og:description" content="Certified Kubernetes Administrator (CKA) & CompTIA Security+ certified DevOps Engineer specializing in AWS, Azure, GitOps, and Agentic AI workflows.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Khader Ballout">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Khader Ballout, DevOps and Cloud Engineer">
 
-  <!-- Favicon SVG -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23070d1e'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='44' fill='%2338bdf8'>KB</text></svg>">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Khader Ballout | DevOps & Cloud Engineer">
+  <meta name="twitter:description" content="Certified Kubernetes Administrator (CKA) & CompTIA Security+ certified DevOps Engineer specializing in AWS, Azure, GitOps, and Agentic AI workflows.">
+  <meta name="twitter:image" content="og-image.png">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Khader Ballout",
+    "jobTitle": "DevOps & Cloud Engineer",
+    "email": "mailto:khader.ballout16@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Bethlehem", "addressCountry": "PS" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bethlehem University" },
+    "hasCredential": [
+      { "@type": "EducationalOccupationalCredential", "name": "Certified Kubernetes Administrator (CKA)" },
+      { "@type": "EducationalOccupationalCredential", "name": "CompTIA Security+" }
+    ],
+    "knowsAbout": ["Kubernetes", "GitOps", "ArgoCD", "AWS", "Azure", "Prometheus", "Grafana", "Agentic AI"],
+    "sameAs": ["https://www.linkedin.com/in/khader-ballout-8944891b2/"]
+  }
+  </script>
+
+  <!-- Fonts: connect early, load without blocking -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="theme-color" content="#070d1e">
 
   <!-- Apply saved / system theme before first paint (avoids a flash) -->
   <script>
@@ -30,6 +66,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
   <!-- Ambient Animated Background Effects -->
   <div class="bg-ambient-layer">
@@ -68,7 +105,7 @@
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
         <a href="#contact" class="btn btn-primary btn-sm">Get in Touch</a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation Menu">
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-controls="nav-menu" aria-expanded="false">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -80,7 +117,7 @@
   </header>
 
   <!-- Main Content Container -->
-  <main>
+  <main id="main">
     <!-- HERO SECTION -->
     <section class="hero-section" id="hero">
       <div class="container">
@@ -120,10 +157,10 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 <span>Contact Info</span>
               </a>
-              <button class="btn btn-secondary" id="btn-quick-cv">
+              <a href="Khader_Ballout_CV.pdf" class="btn btn-secondary" id="btn-quick-cv" download="Khader_Ballout_CV.pdf">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Download CV</span>
-              </button>
+              </a>
             </div>
 
             <!-- Stats Ribbon -->
@@ -133,8 +170,8 @@
                 <span class="stat-label">Years Exp</span>
               </div>
               <div class="stat-item">
-                <span class="stat-num" data-target="2">2</span>
-                <span class="stat-label">Certs (CKA &amp; Sec+)</span>
+                <span class="stat-num" data-target="3">3</span>
+                <span class="stat-label">Certs (CKA, Sec+, Aspire)</span>
               </div>
               <div class="stat-item">
                 <span class="stat-num">3.69</span>
@@ -160,15 +197,15 @@
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                   <span><span class="t-host-user">khader</span><span class="t-host-at">@</span><span class="t-host-cluster">k8s-prod-cluster</span><span class="t-host-colon">:</span> <span class="t-host-path">~</span></span>
                 </div>
-                <div class="terminal-tabs">
-                  <button class="t-tab active" data-tab="tab-cli">CLI</button>
-                  <button class="t-tab" data-tab="tab-nodes">Clusters</button>
-                  <button class="t-tab" data-tab="tab-ai">Agentic AI</button>
+                <div class="terminal-tabs" role="tablist" aria-label="Terminal views">
+                  <button class="t-tab active" id="t-tab-cli" role="tab" type="button" aria-selected="true" aria-controls="tab-cli" data-tab="tab-cli">CLI</button>
+                  <button class="t-tab" id="t-tab-nodes" role="tab" type="button" aria-selected="false" aria-controls="tab-nodes" tabindex="-1" data-tab="tab-nodes">Clusters</button>
+                  <button class="t-tab" id="t-tab-ai" role="tab" type="button" aria-selected="false" aria-controls="tab-ai" tabindex="-1" data-tab="tab-ai">Agentic AI</button>
                 </div>
               </div>
 
               <!-- Tab 1: Interactive Terminal Output -->
-              <div class="terminal-body" id="tab-cli">
+              <div class="terminal-body" id="tab-cli" role="tabpanel" aria-labelledby="t-tab-cli">
                 <div>
                   <div class="t-prompt-line">
                     <span class="t-prompt-user">khader</span><span class="t-prompt-at">@</span><span class="t-prompt-host">k8s-prod-cluster</span><span class="t-prompt-at">:</span><span class="t-prompt-path">~</span><span class="t-prompt-dollar">$</span> <span class="t-cmd">cat philosophy.txt</span>
@@ -210,7 +247,7 @@
               </div>
 
               <!-- Tab 2: Cluster Metrics -->
-              <div class="terminal-body" id="tab-nodes" style="display: none;">
+              <div class="terminal-body" id="tab-nodes" role="tabpanel" aria-labelledby="t-tab-nodes" style="display: none;">
                 <div style="margin-bottom: 1rem;">
                   <span class="t-prompt">⚡</span> <strong style="color: var(--accent-cyan);">Multi-Cloud Architecture Status</strong>
                 </div>
@@ -237,7 +274,7 @@
               </div>
 
               <!-- Tab 3: Agentic AI Integration -->
-              <div class="terminal-body" id="tab-ai" style="display: none;">
+              <div class="terminal-body" id="tab-ai" role="tabpanel" aria-labelledby="t-tab-ai" style="display: none;">
                 <div style="margin-bottom: 1rem;">
                   <span class="t-prompt">🤖</span> <strong style="color: var(--term-indigo);">Autonomous DevOps Workflows</strong>
                 </div>
@@ -581,8 +618,34 @@
         </div>
 
         <div class="projects-grid" id="projects-grid">
-          <!-- Project cards go here -->
-          <div class="projects-empty fade-in-up">Projects coming soon.</div>
+          <article class="pub-card project-card fade-in-up delay-1">
+            <div class="pub-tag"><span>Personal product · Private</span></div>
+            <h3 class="pub-title">Fluenta: English Learning App</h3>
+            <p class="pub-desc">An offline Android app I built for my own English study (B2 toward C1). It has about 10,000 words with Arabic meanings and pronunciation, spaced-repetition flashcards, 40 grammar lessons with exercises, vocabulary games, a mistakes tracker, progress stats and a built-in book reader that adds highlighted words to my lists. Planned and built with AI coding agents working under written specs, tests and review.</p>
+            
+            <div style="padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; gap: 0.5rem; flex-wrap: wrap;"><span class="tech-tag">Flutter</span><span class="tech-tag">Dart</span><span class="tech-tag">SQLite</span><span class="tech-tag">Spaced Repetition</span><span class="tech-tag">Agentic AI</span></div>
+          </article>
+          <article class="pub-card project-card fade-in-up delay-2">
+            <div class="pub-tag"><span>DevOps · GitOps Platform</span></div>
+            <h3 class="pub-title">GitOps Platform with ArgoCD</h3>
+            <p class="pub-desc">A GitOps repository that bootstraps a Kubernetes platform with ArgoCD: the monitoring stack, cert-manager and Traefik are all installed and kept in sync from Git. A static starter template lets backend and frontend applications deploy onto the platform. It includes pipeline checks and my own self-hosted GitLab Runner.</p>
+            
+            <div style="padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; gap: 0.5rem; flex-wrap: wrap;"><span class="tech-tag">Kubernetes</span><span class="tech-tag">ArgoCD</span><span class="tech-tag">GitOps</span><span class="tech-tag">Traefik</span><span class="tech-tag">cert-manager</span><span class="tech-tag">Prometheus</span><span class="tech-tag">Grafana</span><span class="tech-tag">GitLab CI/CD</span><span class="tech-tag">GitLab Runner</span></div>
+          </article>
+          <article class="pub-card project-card fade-in-up delay-3">
+            <div class="pub-tag"><span>Research Project · Springer 2025</span></div>
+            <h3 class="pub-title">LEADOW: Indoor Navigation for the Visually Impaired</h3>
+            <p class="pub-desc">Assistive IoT navigation system using Bluetooth Low Energy beacons and audio guidance for real-time indoor orientation. Published as a peer-reviewed paper at ODSIE 2023.</p>
+            <div class="btn-group" style="margin-bottom: 1.25rem;"><a href="https://doi.org/10.1007/978-3-031-81458-7_4" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Read the paper ↗</a></div>
+            <div style="padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; gap: 0.5rem; flex-wrap: wrap;"><span class="tech-tag">IoT</span><span class="tech-tag">Bluetooth Beacons</span><span class="tech-tag">Assistive Tech</span><span class="tech-tag">Research</span></div>
+          </article>
+          <article class="pub-card project-card fade-in-up delay-4">
+            <div class="pub-tag"><span>Tool · Private</span></div>
+            <h3 class="pub-title">Certificate Inspector</h3>
+            <p class="pub-desc">A Python command-line tool that connects to a domain and reports its SSL/TLS certificate details: subject, issuer, validity dates and Subject Alternative Names. It handles SSL and network errors cleanly and runs from a Docker container.</p>
+            
+            <div style="padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; gap: 0.5rem; flex-wrap: wrap;"><span class="tech-tag">Python</span><span class="tech-tag">SSL/TLS</span><span class="tech-tag">Docker</span><span class="tech-tag">Security</span></div>
+          </article>
         </div>
       </div>
     </section>
@@ -827,7 +890,7 @@
         <div class="section-header fade-in-up">
           <div class="section-tag">Accreditations</div>
           <h2 class="section-title">Industry-Recognized Certifications</h2>
-          <p class="section-subtitle">Rigorous, performance-based certifications validating deep expertise in Kubernetes administration and cyber security.</p>
+          <p class="section-subtitle">Rigorous, performance-based certifications validating expertise in Kubernetes administration and cyber security, plus leadership training.</p>
         </div>
 
         <div class="certs-grid">
@@ -911,6 +974,27 @@
                 <span>Governance, Risk Management &amp; Compliance</span>
               </li>
             </ul>
+          </div>
+
+          <!-- Cert 3: Aspire Leaders Program -->
+          <div class="cert-card fade-in-up delay-3">
+            <div class="cert-badge-header">
+              <div class="cert-logo-badge" style="color: #a78bfa; border-color: rgba(167, 139, 250, 0.3);">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </div>
+              <div class="cert-verified-tag">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Completed 12/2026</span>
+              </div>
+            </div>
+
+            <h3 class="cert-title">Aspire Leaders Program</h3>
+            <div class="cert-issuer">Aspire Institute</div>
+            <p class="cert-details">
+              A global leadership development program completed in December 2026, complementing my technical certifications with leadership and communication skills.
+            </p>
           </div>
         </div>
       </div>
@@ -1020,7 +1104,7 @@
           <div class="contact-info-col fade-in-up">
             <h3>Direct Contact Channels</h3>
             <p>
-              I am open to full-time remote opportunities, consulting, or DevOps infrastructure modernization. Reach me via phone, email, or send a message below.
+              I am open to full-time remote opportunities, consulting, or DevOps infrastructure modernization. Reach me via phone, email, or LinkedIn.
             </p>
 
             <div class="contact-cards-stack">
@@ -1090,40 +1174,6 @@
             </div>
           </div>
 
-          <!-- Right Column: Interactive Send Message Form -->
-          <div class="contact-form-card fade-in-up delay-2">
-            <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Send a Message</h3>
-            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.75rem;">
-              Fill out the form below or email me directly at <span class="text-cyan">khader.ballout16@gmail.com</span>.
-            </p>
-
-            <form id="contact-form">
-              <div class="form-group">
-                <label for="name" class="form-label">Full Name</label>
-                <input type="text" id="name" class="form-control" placeholder="e.g. John Doe" required>
-              </div>
-
-              <div class="form-group">
-                <label for="email" class="form-label">Email Address</label>
-                <input type="email" id="email" class="form-control" placeholder="e.g. john@company.com" required>
-              </div>
-
-              <div class="form-group">
-                <label for="subject" class="form-label">Subject</label>
-                <input type="text" id="subject" class="form-control" placeholder="e.g. DevOps Role / Collaboration Inquiry" required>
-              </div>
-
-              <div class="form-group">
-                <label for="message" class="form-label">Message</label>
-                <textarea id="message" class="form-control" rows="4" placeholder="Describe the opportunity or project..." required></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary" style="width: 100%;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                <span>Send Inquiry</span>
-              </button>
-            </form>
-          </div>
         </div>
       </div>
     </section>
@@ -1181,7 +1231,7 @@
   </button>
 
   <!-- Interactive Toast Notification -->
-  <div class="toast-notice" id="toast-notice">
+  <div class="toast-notice" id="toast-notice" role="status" aria-live="polite">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
     <span id="toast-msg">Copied to clipboard!</span>
   </div>

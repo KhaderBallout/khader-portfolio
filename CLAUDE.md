@@ -12,8 +12,10 @@ Personal portfolio site for Khader Ballout (DevOps & Cloud Engineer). Static sit
 index.html     all page sections and markup
 css/style.css  design tokens, both themes, components, responsive rules
 js/main.js     all behaviour (theme toggle, nav, typewriter, terminal tabs, skills filter,
-               copy buttons, contact form, scroll reveal, CV popup, back-to-top)
-server.js      zero-dependency Node static server for local preview (port 3000)
+               copy buttons, scroll reveal, back-to-top)
+server.js      zero-dependency Node static server for local preview (port 3000; blocks server.js, .git, docs)
+scripts/build.js  makes dist/ (public files, minified CSS) for deployment
+favicon.svg, og-image.png, robots.txt, Khader_Ballout_CV.pdf   static assets
 README.md      public-style project docs and deployment guide
 CLAUDE.md      this file (AGENTS.md points here)
 ```
@@ -26,11 +28,11 @@ node server.js        # then open http://localhost:3000
 
 In the Claude desktop app the preview is configured in `C:\Users\khader\Desktop\khader-lab\.claude\launch.json` (name `portfolio`, port 3000). That file sits outside this repo.
 
-`server.js` joins `req.url` straight onto the file path, so it allows path traversal. Fine for local use only. Never expose it, and fix it if it is ever hosted.
+`server.js` now blocks path traversal and repo internals, but it is still a local preview server only. Deploy `dist/` (from `node scripts/build.js`), never `server.js`.
 
 ## Page sections (in order)
 
-Hero (typewriter, stats ribbon, interactive terminal) → About → Experience (R365, Nokia, Gaza Sky Geeks, Exalt Technologies internship) → **Projects (currently empty placeholder)** → Skills (filterable matrix) → Certifications (CKA, Security+) → Education + Publication → Contact → Footer.
+Hero (typewriter, stats ribbon, interactive terminal) → About → Experience (R365, Nokia, Gaza Sky Geeks, Exalt Technologies internship) → **Projects (4 cards: Fluenta, GitOps Platform, LEADOW, Certificate Inspector)** → Skills (filterable matrix) → Certifications (CKA, Security+, Aspire Leaders Program) → Education + Publication → Contact → Footer.
 
 The navbar and footer link to each section by id (`#about`, `#experience`, `#projects`, `#skills`, `#certifications`, `#education`, `#publications`, `#contact`).
 
@@ -49,7 +51,8 @@ The navbar and footer link to each section by id (`#about`, `#experience`, `#pro
 - **Scroll reveal:** elements with `.fade-in-up` start hidden and get `.revealed` from an `IntersectionObserver` (threshold 0). Tall cards used to stay invisible with a higher threshold. New sections should use `.fade-in-up`.
 - **Navbar width:** the hamburger menu starts at **1080px** and the "Available for Roles" pill hides below 1280px. Adding a nav item or button can overflow the bar. Re-test widths around 1082, 1280 and 800.
 - **Terminal tabs** must stay on one line (`white-space: nowrap`). The kubectl output uses `.t-table` for fixed columns.
-- **CV button** does not download a file. It opens a popup window with a generated CV (`initQuickCV` in `main.js`) that the user prints or saves as PDF. Browsers block it unless the user clicks, and automated browsers cannot open it. The CV contains its own copy of contact details and the GPA.
+- **CV button** is a plain download link to `Khader_Ballout_CV.pdf` (Europass export, includes phone and home address: remove the address before the site goes public).
+- **No contact form** (removed 2026-12-16 by the owner): contact is by the copy-able email, phone, LinkedIn and location cards.
 - **Line endings:** the repo shows "LF will be replaced by CRLF" warnings on Windows. They are harmless.
 - Fonts load from Google Fonts (Plus Jakarta Sans, JetBrains Mono).
 
@@ -59,17 +62,15 @@ The navbar and footer link to each section by id (`#about`, `#experience`, `#pro
 - The 3.69 GPA is **kept** in the hero tile, the Education card and the CV. The About text says only "High Honors".
 - The publication is LEADOW (Springer, ODSIE 2023), DOI `10.1007/978-3-031-81458-7_4`, linked from its card.
 - LinkedIn is in the contact section, footer and CV.
-- Projects section exists but is intentionally empty until the owner picks which projects to show. Candidate repos: `Beacon`, `Docker-ToDo-Mern`, `ChatApp`, `Weather`, `BankStatementAnalyzer` (public); `nginx-helm-chart`, `certificate-checker`, `Nutanix_CURD`, `english-app` (private, so show them without a link). Read each repo's README before writing its summary.
+- Projects section is filled with four cards. The GitOps Platform card has no link (repo not found on GitHub). Other candidate repos, not used yet: `Beacon`, `Docker-ToDo-Mern`, `ChatApp`, `Weather`, `BankStatementAnalyzer` (public); `nginx-helm-chart`, `certificate-checker`, `Nutanix_CURD`, `english-app` (private, so show them without a link). Read each repo's README before writing its summary.
 
 ## Open work
 
-1. Fill the Projects section with cards, each with a short summary.
-2. SEO: `og:image`, `og:url`, Twitter card, canonical link, `robots.txt`, `sitemap.xml`, JSON-LD `Person`, a real favicon file.
-3. Accessibility: skip-to-content link, ARIA roles and keyboard support for the terminal tabs and CV, `prefers-reduced-motion`, visible focus styles, heading order.
-4. Performance: minify, preconnect and `font-display`, consider self-hosting fonts.
-5. Optional: a real `CV.pdf` so the button downloads a file instead of opening a popup.
+2. SEO, after the final URL is known: `og:url`, canonical link, `sitemap.xml` (add a Sitemap line to `robots.txt`), absolute URLs for `og:image` / `twitter:image`. Already done: Twitter card, JSON-LD Person, favicon.svg, og-image.png, robots.txt.
+3. Accessibility: done (skip link, tab roles + arrow keys, focus ring, reduced motion). A screen-reader pass is still untested.
+4. Performance: preconnect, non-blocking fonts and CSS minify are done; JS is not minified; fonts are not self-hosted.
 6. Deployment, when the owner says so (GitHub Actions to Pages, or another static host).
-7. The old duplicate folder `C:\Users\khader\Desktop\Projet\My-Blog` can be deleted once the owner agrees.
+7. (Decided 2026-12-16: keep the old Desktop/Projet/My-Blog folder; do not ask again.)
 
 ## Working agreements
 

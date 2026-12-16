@@ -31,14 +31,15 @@ The portfolio features a **Deep Midnight Blue & Electric Cyan Glow** aesthetic w
 ## 📁 Project Directory Structure
 
 ```text
-My-Blog/
+khader-portfolio/
 ├── index.html              # Main HTML entry point containing all sections
-├── css/
-│   └── style.css           # Design system tokens, glassmorphism, animations, responsive rules
-├── js/
-│   └── main.js             # Terminal tabs, typing effects, filters, copy toast, CV modal
-├── server.js               # Zero-dependency local Node.js static preview server
-└── README.md               # Complete project documentation & deployment guide
+├── css/style.css           # Design tokens, dark/light themes, components, responsive rules
+├── js/main.js              # Terminal tabs, typing effects, filters, copy toast
+├── favicon.svg, og-image.png, robots.txt   # Icon, social preview image, crawler rules
+├── Khader_Ballout_CV.pdf   # CV served by the Download CV button
+├── scripts/build.js        # Builds a deployable dist/ folder (minified CSS, public files only)
+├── server.js               # Local-only Node static preview server (never deploy this)
+└── README.md
 ```
 
 ---
@@ -68,14 +69,14 @@ My-Blog/
    - **Bethlehem University**: Bachelor of Software Engineering (Cum GPA: **3.69 / 4.00**, High Honors).
    - **Terra Sancta School**: High School / Al Enjaz (89.6%).
    - **Springer Nature Publication (2025)**: *LEADOW: An empowering indoor navigation system for individuals with visual impairments using Bluetooth beacons and audio guidance*.
-8. **Contact Section**: One-click copy buttons for Email (`khader.ballout16@gmail.com`), Phone (`+970568198635`), and Location (`Bethlehem, Palestine`), interactive message form, and print-ready CV generator.
+8. **Contact Section**: One-click copy buttons for Email (`khader.ballout16@gmail.com`), Phone (`+970568198635`), and Location (`Bethlehem, Palestine`), and LinkedIn.
 
 ---
 
 ## 💻 How to Run Locally
 
 ### Option 1: Using the Included Node.js Server (Recommended)
-Make sure you have Node.js installed, then run:
+Make sure you have Node.js installed, then run (the server only serves the public site files):
 ```bash
 node server.js
 ```
@@ -96,6 +97,15 @@ You can open `index.html` directly in any modern browser (Google Chrome, Microso
 ```powershell
 start index.html
 ```
+
+---
+
+## 🛠 Build for deployment
+
+```bash
+node scripts/build.js
+```
+Deploy the generated `dist/` folder. It contains only the public files (no `server.js` or docs). Before deploying, set the real site URL: add `og:url`, a canonical link and `sitemap.xml`, and make `og:image` / `twitter:image` absolute URLs.
 
 ---
 
@@ -261,7 +271,7 @@ kubectl apply -f k8s/deployment.yaml
 - 📍 **Location**: Bethlehem, Palestine  
 - ✉️ **Email**: [khader.ballout16@gmail.com](mailto:khader.ballout16@gmail.com)  
 - 📞 **Phone**: [+970 568 198 635](tel:+970568198635)  
-- 📜 **Certifications**: Certified Kubernetes Administrator (CKA) | CompTIA Security+  
+- 📜 **Certifications**: Certified Kubernetes Administrator (CKA) | CompTIA Security+ | Aspire Leaders Program  
 - 🎓 **Education**: Bethlehem University (B.S. Software Engineering, Cum GPA: 3.69 / 4.00)  
 
 ---
